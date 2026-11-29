@@ -43,6 +43,7 @@ RDEPEND="
 	)
 	devtools? (
 		>=app-misc/jq-1.8.2
+		>=dev-python/pylint-4.1.3
 		>=dev-util/shellcheck-0.11.0
 		>=net-misc/curl-8.21.0-r1
 	)
@@ -230,6 +231,7 @@ pkg_postinst() {
 	elog " 1.0.18 updated validate_scripts and improved others"
 	elog " 1.0.19 adds shellcheck_stub_filter"
 	elog " 1.0.20 improves validate_scripts, shellcheck_stub_filter, tarup"
+	elog " 1.0.21/22 add pylint to validate_scripts IAW PEP 8"
 	elog ""
 	elog "This software is still evolving.  Please report bugs to the maintainer."
 	elog ""
