@@ -1,0 +1,4 @@
+dev-util/joetoo-kwin
+This package was developed to replace xdotool_open_windows which will be
+useless to kde/plasma users when version 6.8 of that package drops x11 support
+Version 0.0.1 is the first released version

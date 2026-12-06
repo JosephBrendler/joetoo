@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription>
+		Joetoo-kwin manages KDE Plasma desktops and application windows using
+		KWin, with an OpenRC user-session broker, configuration-driven layouts,
+		local and remote applications, managed window operations, and session
+		recovery. It supports Wayland and XWayland, with optional support for
+		the separate legacy native-X11 KWin compositor. Native effects are
+		compiled against the installed compositor SDK. User configuration and
+		service activation remain explicit administrator and user actions.
+	</longdescription>
+	<maintainer type="person">
+		<email>joseph.brendler@gmail.com</email>
+		<name>Joseph Brendler</name>
+	</maintainer>
+	<use>
+		<flag name="ssh">Enable managed SSH terminal support using net-misc/openssh</flag>
+		<flag name="konsole">Enable local and SSH terminal recipes using kde-apps/konsole</flag>
+		<flag name="sftp">Enable SFTP support using kde-apps/kio-extras[sftp]</flag>
+		<flag name="dolphin">Enable local and SFTP file manager recipes using kde-apps/dolphin</flag>
+		<flag name="rdp">Enable dependencies for managed RDP clients</flag>
+		<flag name="sdl-freerdp">Select the SDL RDP client provided by net-misc/freerdp</flag>
+		<flag name="vnc">Enable managed VNC support over SSH using net-misc/openssh</flag>
+		<flag name="tigervnc">Select the VNC viewer provided by net-misc/tigervnc</flag>
+		<flag name="x11">Build the additional effect for kde-plasma/kwin-x11; does not control XWayland support</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">JosephBrendler/joetoo-upstream</remote-id>
+	</upstream>
+</pkgmetadata>
