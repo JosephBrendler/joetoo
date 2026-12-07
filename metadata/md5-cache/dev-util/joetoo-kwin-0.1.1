@@ -1,0 +1,16 @@
+BDEPEND=>=dev-build/cmake-3.25 >=kde-frameworks/extra-cmake-modules-6.0 app-portage/portage-utils virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install postinst preinst prepare pretend test
+DEPEND=>=kde-plasma/kwin-6.7.6:6= dev-qt/qtbase:6=[dbus,gui,widgets] x11-libs/libxcb:= x11? ( >=kde-plasma/kwin-x11-6.7.6:6= )
+DESCRIPTION=Managed KDE KWin desktop layouts and local and remote application windows
+EAPI=8
+HOMEPAGE=https://github.com/JosephBrendler/joetoo-upstream/tree/master/dev-util/joetoo-kwin
+INHERIT=cmake python-r1 joetoo_license
+IUSE=+ssh +konsole +sftp +dolphin +rdp +sdl-freerdp +vnc +tigervnc +x11 python_targets_python3_13 python_targets_python3_14
+LICENSE=GPL-3+
+RDEPEND=>=kde-plasma/kwin-6.7.6:6= dev-qt/qtbase:6=[dbus,gui,widgets] x11-libs/libxcb:= x11? ( >=kde-plasma/kwin-x11-6.7.6:6= ) python_targets_python3_13? ( dev-lang/python:3.13 ) python_targets_python3_14? ( dev-lang/python:3.14 ) dev-python/dbus-python[python_targets_python3_13(-)?,python_targets_python3_14(-)?] dev-python/pygobject[python_targets_python3_13(-)?,python_targets_python3_14(-)?] >=dev-util/script_header_joetoo-1.0.14[extended] app-admin/eselect app-misc/jq app-portage/portage-utils app-shells/bash dev-qt/qttools:6[qdbus] kde-plasma/kglobalacceld:6 sys-apps/coreutils sys-apps/dbus sys-apps/openrc sys-apps/util-linux x11-base/xwayland konsole? ( kde-apps/konsole:6 ) dolphin? ( kde-apps/dolphin:6 ) ssh? ( net-misc/openssh ) sftp? ( kde-apps/kio-extras[sftp] ) rdp? ( sdl-freerdp? ( >=net-misc/freerdp-3.32.1[client,sdl] ) ) vnc? ( net-misc/openssh tigervnc? ( net-misc/tigervnc[viewer] ) )
+REQUIRED_USE=|| ( python_targets_python3_13 python_targets_python3_14 ) ssh? ( || ( konsole ) ) sftp? ( || ( dolphin ) ) rdp? ( || ( sdl-freerdp ) ) vnc? ( || ( tigervnc ) )
+RESTRICT=mirror test
+SLOT=0
+SRC_URI=https://raw.githubusercontent.com/JosephBrendler/joetoo-upstream/master/dev-util/joetoo-kwin-0.1.1.tbz2
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	out-of-source-utils	8e5093bd27b7f541a1913271f25d633a	multibuild	83db098a835f71feb71761f72a694aa2	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	e45154171a34e8f14a1ea13f5202ce7b	python-r1	5fdca77e34fc9af7d6eb47689f33f6bf	joetoo_license	dfe6b6fc4b4aa21884cf5920733551e8
+_md5_=10a8a03e81b76ceb0ded7d986bae4f38
