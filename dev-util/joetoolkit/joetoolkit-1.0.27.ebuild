@@ -233,6 +233,8 @@ pkg_postinst() {
 	elog " 1.0.20 improves validate_scripts, shellcheck_stub_filter, tarup"
 	elog " 1.0.21/22 add pylint to validate_scripts IAW PEP 8"
 	elog " 1.0.23-25 updatas gcsm, pcsm for specific git signing key"
+	elog " 1.0.26 is a bugfix for validate_scripts"
+	elog " 1.0.27 adds aliases for joetoo-kwin"
 	elog ""
 	elog "This software is still evolving.  Please report bugs to the maintainer."
 	elog ""
