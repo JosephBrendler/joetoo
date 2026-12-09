@@ -294,10 +294,10 @@ pkg_postinst() {
 	elog "Rebuild ${PN} from source after changing either installed KWin SDK"
 	elog ""
 	elog "Exclude ${CATEGORY}/${PN} from Portage binpkg use and generation by"
-	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list, which form"
-	elog " the --usepkg-exclude= and --usepkg-exclude= lists in"
+	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list,"
+	elog "which form the --usepkg-exclude= and --usepkg-exclude= lists in"
 	elog "/etc/portage/make.conf EMERGE_DEFAULT_OPTS="
 	elog ""
 	elog "This software is evolving; please report bugs to the maintainer"
-	elog "Thank you for using ${PN}"
+	elog "Thank you for using ${CATEGORY}/${PN}"
 }

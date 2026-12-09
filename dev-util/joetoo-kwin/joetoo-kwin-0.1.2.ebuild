@@ -241,6 +241,10 @@ src_install() {
 
 	einfo "Installing resident script, templates and inactive configuration examples"
 	insinto "/usr/share/${PN}"
+	# generate the package-owned BUILD file from the complete version/revision;
+	# keep it outside /etc and out of the upstream source archive
+	printf 'BUILD="%s"\n' "${PVR}" > "${T}/BUILD" || die "failed to generate BUILD"
+	doins "${T}/BUILD" || die "failed to install BUILD"
 	doins joetoo-kwin-resident.js \
 		joetoo-kwin-per-run-template.conf joetoo-kwin-template.conf \
 		README_joetoo_kwin_launch_conf.md README_joetoo_kwin_templates_conf.md
@@ -275,24 +279,30 @@ src_install() {
 }
 
 pkg_postinst() {
-
+	elog "version 0.1.0 was the first official release"
+	elog "0.1.1 is a bugfix and adds -z option"
+	elog "0.1.2 applies B2, C, D, E corrections"
+	elog ""
 	elog "${P} installed; no user services or configuration files have been activated"
 	elog "You should configure and eselect a default launch config and then run"
 	elog "  rc-update -U add joetoo-kwind default"
 	elog "Read /usr/share/doc/${PF}/docs/joetoo-kwin_user_manual.md"
 	elog "Templates and inactive examples: /usr/share/${PN}/"
-
+	elog ""
 	elog "Verify that the default Python 3 interpreter provides the required bindings:"
 	elog "  python3 -I -c 'import dbus; from gi.repository import GLib'"
 	elog "If imports fail, check PYTHON_TARGETS for ${CATEGORY}/${PN},"
 	elog "dev-python/dbus-python and dev-python/pygobject against python3 --version."
-
+	elog ""
 	elog "Enable and start joetoo-kwind explicitly in your OpenRC user session"
-
+	elog ""
 	elog "Rebuild ${PN} from source after changing either installed KWin SDK"
-
+	elog ""
 	elog "Exclude ${CATEGORY}/${PN} from Portage binpkg use and generation by"
-	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list, which form"
-	elog " the --usepkg-exclude= and --usepkg-exclude= lists in"
+	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list,"
+	elog "which form the --usepkg-exclude= and --usepkg-exclude= lists in"
 	elog "/etc/portage/make.conf EMERGE_DEFAULT_OPTS="
+	elog ""
+	elog "This software is evolving; please report bugs to the maintainer"
+	elog "Thank you for using ${CATEGORY}/${PN}"
 }
