@@ -300,7 +300,7 @@ pkg_postinst() {
 	elog ""
 	elog "Exclude ${CATEGORY}/${PN} from Portage binpkg use and generation by"
 	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list,"
-	elog "which form the --usepkg-exclude= and --usepkg-exclude= lists in"
+	elog "which form the --usepkg-exclude= and --buildpkg-exclude= lists in"
 	elog "/etc/portage/make.conf EMERGE_DEFAULT_OPTS="
 	elog ""
 	elog "This software is evolving; please report bugs to the maintainer"
