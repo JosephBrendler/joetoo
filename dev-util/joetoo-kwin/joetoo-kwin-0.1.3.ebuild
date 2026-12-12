@@ -241,6 +241,10 @@ src_install() {
 
 	einfo "Installing resident script, templates and inactive configuration examples"
 	insinto "/usr/share/${PN}"
+	# generate the package-owned BUILD file from the complete version/revision;
+	# keep it outside /etc and out of the upstream source archive
+	printf 'BUILD="%s"\n' "${PVR}" > "${T}/BUILD" || die "failed to generate BUILD"
+	doins "${T}/BUILD" || die "failed to install BUILD"
 	doins joetoo-kwin-resident.js \
 		joetoo-kwin-per-run-template.conf joetoo-kwin-template.conf \
 		README_joetoo_kwin_launch_conf.md README_joetoo_kwin_templates_conf.md
@@ -254,6 +258,16 @@ src_install() {
 	doins account-conf.d/joetoo-kwind account-conf.d/README_account_joetoo_kwind_conf.md
 	insinto "/usr/share/${PN}/config-examples/system"
 	doins config-examples/system/defaults.conf config-examples/system/README_system_defaults_conf.md
+	# Install inactive Plasma lifecycle examples for explicit per-account use.
+	# Preserve executable permission on the shutdown script; never activate
+	# these examples or copy them into a user's home directory.
+	insinto "/usr/share/${PN}/config-examples/plasma"
+	doins config-examples/plasma/README_plasma_lifecycle.md \
+		config-examples/plasma/joetoo-kwind.desktop \
+		config-examples/plasma/joetoo-kwind.shutdown
+	fperms 0755 "/usr/share/${PN}/config-examples/plasma/joetoo-kwind.shutdown"
+
+# End of commands
 	insinto "/usr/share/${PN}/config-examples/user"
 	doins config-examples/user/defaults.conf config-examples/user/README_user_defaults_conf.md
 	insinto "/usr/share/${PN}/eselect"
@@ -277,12 +291,21 @@ src_install() {
 pkg_postinst() {
 	elog "version 0.1.0 was the first official release"
 	elog "0.1.1 is a bugfix and adds -z option"
+	elog "0.1.2 applies B2, C, D, E corrections"
+	elog "0.1.3 provides bugfixes and -V version reporting"
 	elog ""
-	elog "${P} installed; no user services or configuration files have been activated"
-	elog "You should configure and eselect a default launch config and then run"
-	elog "  rc-update -U add joetoo-kwind default"
+	elog "${P} installed; no user services or config files have been activated"
+	elog "eselect/configure a default launch plan."
 	elog "Read /usr/share/doc/${PF}/docs/joetoo-kwin_user_manual.md"
 	elog "Templates and inactive examples: /usr/share/${PN}/"
+	elog ""
+	elog "Configure the OpenRC user environment as described in the manual."
+	elog "For automatic graphical-session startup and shutdown, install the"
+	elog "optional Plasma lifecycle examples (.desktop file and .shutdown script)"
+	elog "See /usr/share/${PN}/config-examples/plasma/README_plasma_lifecycle.md"
+	elog ""
+	elog "Alternatively, start the broker explicitly from your graphical session:"
+	elog "  rc-service -U joetoo-kwind start"
 	elog ""
 	elog "Verify that the default Python 3 interpreter provides the required bindings:"
 	elog "  python3 -I -c 'import dbus; from gi.repository import GLib'"
@@ -295,7 +318,7 @@ pkg_postinst() {
 	elog ""
 	elog "Exclude ${CATEGORY}/${PN} from Portage binpkg use and generation by"
 	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list,"
-	elog "which form the --usepkg-exclude= and --usepkg-exclude= lists in"
+	elog "which form the --usepkg-exclude= and --buildpkg-exclude= lists in"
 	elog "/etc/portage/make.conf EMERGE_DEFAULT_OPTS="
 	elog ""
 	elog "This software is evolving; please report bugs to the maintainer"
