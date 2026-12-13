@@ -1,0 +1,53 @@
+    Read /usr/share/doc/joetoo-kwin-*/docs/joetoo-kwin_user_manual.md
+    Templates and inactive examples: /usr/share/joetoo-kwin/
+
+    MANDATORY USER CONFIGURATION:
+    Perform both of the following steps as the ordinary graphical user.
+
+    1. Configure a valid launch plan
+       joetoo-kwin requires a valid launch configuration for normal operation.
+       The eselect module can assist with selecting a default configuration:
+         eselect joetoo-kwin list
+         eselect joetoo-kwin set <number>
+       This creates symlink ${HOME}/.config/joetoo-kwin/joetoo-kwin.conf
+       pointing to the selected file in ${HOME}/.config/joetoo-kwin/configs/
+       (you can copy example files there from /usr/share/joetoo-kwin/)
+       Review and customize the selected configuration for your desktop.
+
+    2. Configure the OpenRC user environment allowlist.
+       The broker requires access to the graphical D-Bus session.
+       The user's OpenRC configuration must allow the required variables.
+       If ${HOME}/.config/rc/rc.conf does not already exist, create it with:
+         dest="${XDG_CONFIG_HOME:-${HOME}/.config}/rc"
+         mkdir -p "$dest"
+         touch "${dest}/rc.conf"
+         rc_env_allow="DBUS_SESSION_BUS_ADDRESS"
+         rc_env_allow+=" JOETOO_KWIND_EXEC"
+         rc_env_allow+=" DISPLAY XAUTHORITY"
+         printf 'rc_env_allow="%s"\n' "$rc_env_allow" >> "${dest}/rc.conf"
+       If the file already exists, inspect it and merge the required names
+       into its existing rc_env_allow assignment, preserving other entries.
+       Do not create duplicate rc_env_allow assignments.
+       This configuration is required for both manual and automatic startup.
+
+    OPTIONAL USER AUTOSTART/STOP CONFIGURATION:
+    Working defaults for automatic graphical-session startup and shutdown are
+    provided as inactive Plasma lifecycle examples at /usr/share/joetoo-kwin/
+
+    1. Configure automatic startup of the OpenRC-supervised broker:
+         src="/usr/share/joetoo-kwin/config-examples/plasma/joetoo-kwind.desktop"
+         dest="${XDG_CONFIG_HOME:-${HOME}/.config}/autostart/"
+         mkdir -p "$dest"
+         cp -ai "$src" "$dest"
+
+    2. Configure automatic shutdown of the OpenRC-supervised broker:
+         src="/usr/share/joetoo-kwin/config-examples/plasma/joetoo-kwind.shutdown"
+         dest="${XDG_CONFIG_HOME:-${HOME}/.config}/plasma-workspace/shutdown/"
+         mkdir -p "$dest"
+         cp -ai "$src" "$dest"
+
+    The configuration commands above assume the default ${HOME}/.config layout.
+    If XDG_CONFIG_HOME is set to a different absolute path, use that path.
+    For additional Plasma lifecycle configuration details, see:
+      /usr/share/joetoo-kwin/config-examples/plasma/README_plasma_lifecycle.md
+  

@@ -206,6 +206,7 @@ src_compile() {
 
 src_install() {
 	local file perms
+	local -a file_list
 	# CMake owns the effect and helper installation paths and SDK records
 	# Avoid the cmake_src_install documentation step: install our docs once,
 	# explicitly, from the source root after installing both native variants
@@ -236,8 +237,8 @@ src_install() {
 
 	einfo "Installing OpenRC user service and global service configuration"
 	exeinto /etc/user/init.d
-	doexe user-init.d/joetoo-kwind
-	doconfd conf.d/joetoo-kwind
+	doexe user-init.d/joetoo-kwind || die "failed to install user-init.d/joetoo-kwind"
+	doconfd conf.d/joetoo-kwind || die "failed to install conf.d/joetoo-kwind"
 
 	einfo "Installing resident script, templates and inactive configuration examples"
 	insinto "/usr/share/${PN}"
@@ -245,82 +246,144 @@ src_install() {
 	# keep it outside /etc and out of the upstream source archive
 	printf 'BUILD="%s"\n' "${PVR}" > "${T}/BUILD" || die "failed to generate BUILD"
 	doins "${T}/BUILD" || die "failed to install BUILD"
-	doins joetoo-kwin-resident.js \
-		joetoo-kwin-per-run-template.conf joetoo-kwin-template.conf \
-		README_joetoo_kwin_launch_conf.md README_joetoo_kwin_templates_conf.md
+	# create one lists of files to install in this directory
+	file_list=(
+		joetoo-kwin-resident.js
+		joetoo-kwin-per-run-template.conf
+		joetoo-kwin-template.conf
+		README_joetoo_kwin_launch_conf.md
+		README_joetoo_kwin_templates_conf.md
+	)
+	# install the actual resident script
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
+	# Install Gentoo-specific user configuration instructions
+	doins "${FILESDIR}/README_user_configuration" || \
+		die "failed to install README_user_configuration"
 	# Example service and launch configuration files are data only. Never
 	# create a user's active configuration or activate a default launch plan
 	insinto "/usr/share/${PN}/conf.d"
-	doins conf.d/joetoo-kwind conf.d/README_global_joetoo_kwind_conf.md
+	file_list=(
+		conf.d/joetoo-kwind
+		conf.d/README_global_joetoo_kwind_conf.md
+	)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	insinto "/usr/share/${PN}/user-conf.d"
-	doins user-conf.d/joetoo-kwind user-conf.d/README_system_user_joetoo_kwind_conf.md
+	file_list=(
+		user-conf.d/joetoo-kwind
+		user-conf.d/README_system_user_joetoo_kwind_conf.md
+	)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	insinto "/usr/share/${PN}/account-conf.d"
-	doins account-conf.d/joetoo-kwind account-conf.d/README_account_joetoo_kwind_conf.md
+	file_list=(
+		account-conf.d/joetoo-kwind
+		account-conf.d/README_account_joetoo_kwind_conf.md
+	)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	insinto "/usr/share/${PN}/config-examples/system"
-	doins config-examples/system/defaults.conf config-examples/system/README_system_defaults_conf.md
+	file_list=(
+		config-examples/system/defaults.conf
+		config-examples/system/README_system_defaults_conf.md
+	)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	# Install inactive Plasma lifecycle examples for explicit per-account use.
 	# Preserve executable permission on the shutdown script; never activate
 	# these examples or copy them into a user's home directory.
 	insinto "/usr/share/${PN}/config-examples/plasma"
-	doins config-examples/plasma/README_plasma_lifecycle.md \
-		config-examples/plasma/joetoo-kwind.desktop \
+	file_list=(
+		config-examples/plasma/README_plasma_lifecycle.md
+		config-examples/plasma/joetoo-kwind.desktop
 		config-examples/plasma/joetoo-kwind.shutdown
+	)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	fperms 0755 "/usr/share/${PN}/config-examples/plasma/joetoo-kwind.shutdown"
 
-# End of commands
 	insinto "/usr/share/${PN}/config-examples/user"
-	doins config-examples/user/defaults.conf config-examples/user/README_user_defaults_conf.md
+	file_list=(
+		config-examples/user/defaults.conf
+		config-examples/user/README_user_defaults_conf.md
+	)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	insinto "/usr/share/${PN}/eselect"
-	doins eselect/README_eselect_configs_conf.md
+	file_list=(eselect/README_eselect_configs_conf.md)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 	insinto /usr/share/eselect/modules
-	doins eselect/joetoo-kwin.eselect
+	file_list=(eselect/joetoo-kwin.eselect)
+	for file in "${file_list[@]}"; do doins "$file" || die "failed to install $file"; done
 
 	einfo "Installing documentation and licenses"
 	# Retain the manual hierarchy and provide the documented root-level
 	# reference path without duplicating the manual or compressing its target
 	docompress -x "/usr/share/doc/${PF}"
-	dodoc README.md ARCHITECTURE.md
+	dodoc README.md || die "failed to install README.md"
+	dodoc ARCHITECTURE.md || die "failed to install ARCHITECTURE.md"
 	docinto docs
-	dodoc docs/configuration-reference.md docs/joetoo-kwin_user_manual.md
+	dodoc docs/configuration-reference.md || \
+		die "failed to install docs/configuration-reference.md"
+	dodoc docs/joetoo-kwin_user_manual.md || \
+		die "failed to install docs/joetoo-kwin_user_manual.md"
 	docinto native/managed-close
-	dodoc native/managed-close/README.md
+	dodoc native/managed-close/README.md || \
+		die "failed to install native/managed-close/README.md"
 	dosym docs/configuration-reference.md "/usr/share/doc/${PF}/configuration-reference.md"
 	joetoo_license_src_install
 }
 
 pkg_postinst() {
+	elog "${PF} installed; no user services or config files have been activated."
+	elog "The ebuild does not create or modify files in users' HOME directories."
+	elog ""
 	elog "version 0.1.0 was the first official release"
 	elog "0.1.1 is a bugfix and adds -z option"
 	elog "0.1.2 applies B2, C, D, E corrections"
 	elog "0.1.3 provides bugfixes and -V version reporting"
+	elog "0.1.3-r1 clarifies post-installation configuration instructions"
 	elog ""
-	elog "${P} installed; no user services or config files have been activated"
-	elog "eselect/configure a default launch plan."
 	elog "Read /usr/share/doc/${PF}/docs/joetoo-kwin_user_manual.md"
 	elog "Templates and inactive examples: /usr/share/${PN}/"
 	elog ""
-	elog "Configure the OpenRC user environment as described in the manual."
-	elog "For automatic graphical-session startup and shutdown, install the"
-	elog "optional Plasma lifecycle examples (.desktop file and .shutdown script)"
-	elog "See /usr/share/${PN}/config-examples/plasma/README_plasma_lifecycle.md"
+	elog "MANDATORY USER CONFIGURATION:"
+	elog "1. Configure a valid launch plan"
+	elog "2. Configure the OpenRC user environment allowlist"
 	elog ""
-	elog "Alternatively, start the broker explicitly from your graphical session:"
-	elog "  rc-service -U joetoo-kwind start"
+	elog "OPTIONAL USER AUTOSTART/STOP CONFIGURATION:"
+	elog "1. Configure automatic startup of the OpenRC-supervised broker"
+	elog "2. Configure automatic shutdown of the OpenRC-supervised broker:"
+	elog ""
+	elog "To get instructions and copy/paste commands for both mandatory and"
+	elog "optional configuration, run this in your terminal -->"
+	elog ""
+	elog "  cat /usr/share/${PN}/README_user_configuration"
+	elog ""
+	elog "If XDG_CONFIG_HOME is set to a different absolute path, use that path."
+	elog "For additional Plasma lifecycle configuration details, see:"
+	elog "  /usr/share/${PN}/config-examples/plasma/README_plasma_lifecycle.md"
+	elog ""
+	elog "OPTIONAL USER MANUAL BROKER STARTUP AND VERIFICATION:"
 	elog ""
 	elog "Verify that the default Python 3 interpreter provides the required bindings:"
 	elog "  python3 -I -c 'import dbus; from gi.repository import GLib'"
 	elog "If imports fail, check PYTHON_TARGETS for ${CATEGORY}/${PN},"
 	elog "dev-python/dbus-python and dev-python/pygobject against python3 --version."
 	elog ""
-	elog "Enable and start joetoo-kwind explicitly in your OpenRC user session"
+	elog "After completing the mandatory user configuration, start the broker"
+	elog "explicitly from your graphical session without logging out:"
+	elog "  rc-service -U joetoo-kwind start"
 	elog ""
-	elog "Rebuild ${PN} from source after changing either installed KWin SDK"
+	elog "Verify that the OpenRC-supervised broker is running:"
+	elog "  rc-service -U joetoo-kwind status"
+	elog ""
+	elog "To stop the broker manually from your graphical session:"
+	elog "  rc-service -U joetoo-kwind stop"
+	elog ""
+	elog "PACKAGE MAINTENANCE:"
+	elog ""
+	elog "Rebuild ${PN} from source after changing either installed KWin SDK."
 	elog ""
 	elog "Exclude ${CATEGORY}/${PN} from Portage binpkg use and generation by"
 	elog "adding it to \$use_pkg_exclude_list and \$build_pkg_exclude_list,"
 	elog "which form the --usepkg-exclude= and --buildpkg-exclude= lists in"
 	elog "/etc/portage/make.conf EMERGE_DEFAULT_OPTS="
 	elog ""
-	elog "This software is evolving; please report bugs to the maintainer"
+	elog "This software is evolving; please report bugs to the maintainer."
 	elog "Thank you for using ${CATEGORY}/${PN}"
 }
