@@ -165,7 +165,10 @@ src_install() {
 	newins "${T}/BUILD" "BUILD" || die "failed to newins BUILD"
 	elog "BUILD installed into ${target}"
 	echo "# DO NOT EDIT - created by ebuild for sourcing by script" > "${T}/BPN"
-	echo 'BPN=${PN}' >> "${T}/BPN"
+	echo "# BPN is consumed indirectly through the application's varlist" >> "${T}/BPN"
+	echo "# shellcheck disable=SC2034" >> "${T}/BPN"
+	# assign THIS script's name (use "s) (if assigning package name joetoolkit use 's)
+	echo "BPN=${PN}" >> "${T}/BPN"
 	newins "${T}/BPN" "BPN" || die "failed to newins BPN"
 	elog "BPN installed into ${target}"
 	x="insert_into_file_template.conf"
