@@ -24,6 +24,7 @@
 		<flag name="vnc">Enable managed VNC support over SSH using net-misc/openssh</flag>
 		<flag name="tigervnc">Select the VNC viewer provided by net-misc/tigervnc</flag>
 		<flag name="x11">Build the additional effect for kde-plasma/kwin-x11; does not control XWayland support</flag>
+		<flag name="debug-tools">Install joetoo-kwin-dbus-tools (diagnostic read-only D-Bus query examples)</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">JosephBrendler/joetoo-upstream</remote-id>
