@@ -202,7 +202,7 @@ src_install() {
 	elog " 1.0.12 adds information emoji to replace face_grin for severity 6 (info)"
 	elog " 1.0.13 fixes a bug in SED_LOG_FILTER for stripping LF"
 	elog " 1.0.14 adds shellcheck stub header compiler"
-	elog " 1.0.15 provides bugfixes"
+	elog " 1.0.15-17 provide bugfixes and refinements"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
