@@ -15,10 +15,10 @@ LICENSE="GPL-3+"
 
 SLOT="0"
 
-KEYWORDS="amd64 arm arm64 x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 # automatically also pull in dev-util/script-header-joetoo-extended
-IUSE="+extended +niopt +examples unicode-data"
+IUSE="+extended +niopt +examples doc unicode-data"
 REQUIRED_USE="
 	examples? ( extended )
 "
@@ -168,6 +168,20 @@ src_install() {
 			elog "installed BPN file in ${target}"
 		done
 	fi
+
+	# install optional documentation
+	if use doc ; then
+		einfo "Installing (doc) documentation"
+		# for dodoc and docompress in EAPI 8 dies on fail, needs no die of its own
+		# /. copies contents of doc/ only, to avoid making /usr/share/doc/${PF}/doc/...
+		# dodoc compresses files - into /usr/share/doc/${PF}/
+		# docompress -x excludes matching files from that
+		# includes the AAR manual uncompressed, beside the graphic it references
+		dodoc -r "${S}/doc/."
+		docompress -x "/usr/share/doc/${PF}"
+		elog "USE doc is set; installed documentation"
+	fi
+
 	# install optional content for unicode-data reference files
 	if use unicode-data ; then
 	        target="/usr/share/${PN}/"
@@ -202,7 +216,8 @@ src_install() {
 	elog " 1.0.12 adds information emoji to replace face_grin for severity 6 (info)"
 	elog " 1.0.13 fixes a bug in SED_LOG_FILTER for stripping LF"
 	elog " 1.0.14 adds shellcheck stub header compiler"
-	elog " 1.0.15/16 provide bugfixes and refinements"
+	elog " 1.0.15-17 provide bugfixes and refinements"
+	elog " 1.1.0 introduces j_aar and upgrades aar family"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
