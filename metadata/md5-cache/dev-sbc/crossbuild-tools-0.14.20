@@ -1,0 +1,13 @@
+DEFINED_PHASES=install postinst
+DESCRIPTION=joetoo program to create, install, run and configure images for sbc systems
+EAPI=8
+HOMEPAGE=https://github.com/joetoo
+INHERIT=joetoo_license
+KEYWORDS=~amd64
+LICENSE=GPL-3+
+RDEPEND=app-admin/eselect app-arch/tar dev-lang/python-exec dev-lang/rust-bin[rust-src] dev-libs/openssl dev-python/pkgconfig dev-util/joetoolkit dev-util/script_header_joetoo[extended] net-misc/curl net-misc/wget sys-apps/arch-chroot sys-apps/coreutils sys-apps/dtc sys-apps/grep sys-apps/portage sys-apps/util-linux sys-block/parted sys-devel/crossdev sys-fs/dosfstools sys-fs/e2fsprogs
+RESTRICT=mirror
+SLOT=0
+SRC_URI=https://raw.githubusercontent.com/JosephBrendler/joetoo-upstream/master/dev-sbc/crossbuild-tools-0.14.20.tbz2
+_eclasses_=joetoo_license	dfe6b6fc4b4aa21884cf5920733551e8
+_md5_=b289997f732abbf26ec22b1e441b218f

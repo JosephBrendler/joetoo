@@ -9,19 +9,16 @@ DESCRIPTION="joetoo program to run and configure sbc emulation instances with qe
 HOMEPAGE="https://github.com/joetoo"
 SRC_URI="https://raw.githubusercontent.com/JosephBrendler/myUtilities/master/${CATEGORY}/${PN}-${PV}.tbz2"
 
+S="${WORKDIR}/${PN}"
+
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~arm64 ~amd64"
-IUSE=""
+KEYWORDS="~amd64"
+#IUSE=""
 
 RESTRICT="mirror"
 
-S="${WORKDIR}/${PN}"
-
-BDEPEND=""
-
 RDEPEND="
-	${BDEPEND}
 	app-admin/eselect
 	app-arch/tar
 	dev-lang/python-exec
@@ -44,6 +41,7 @@ RDEPEND="
 	sys-fs/e2fsprogs
 "
 
+#BDEPEND=""
 
 src_install() {
 	einfo "S=${S}"
@@ -59,83 +57,84 @@ src_install() {
 
 	elog "Installing (cp) into /etc/${PN}/"
 	# Install mkenv-files into /etc/${PN}/"
-	for x in $(find ${S}/mkenv-files/ -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/${DN}
+	for x in $(find "${S}/mkenv-files/" -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/${DN}"
 	done
 	elog "Done installing mkenv-files config files and scripts"
 
 	# install mkimg-files into /etc/${PN}/
-	for x in $(find ${S}/mkimg-files/ -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/${DN}
+	for x in $(find "${S}/mkimg-files/" -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/${DN}"
 	done
 	elog "Done installing mkimg-files config files and scripts"
 
 	# install mkdev-files into /etc/${PN}/
-	for x in $(find ${S}/mkdev-files/ -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/${DN}
+	for x in $(find "${S}/mkdev-files/" -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/${DN}"
 	done
 	elog "Done installing mkdev-files config files and scripts"
 
 	# install mkupd-files into /etc/${PN}/
-	for x in $(find ${S}/mkupd-files/ -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/${DN}
+	for x in $(find "${S}/mkupd-files/" -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/${DN}"
 	done
 	elog "Done installing mkupd-files config files and scripts"
 
 	# install admin-files into /etc/${PN}/
-	for x in $(find ${S}/admin_files/ -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/${DN}
+	for x in $(find "${S}/admin_files/" -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/${DN}"
 	done
 	elog "Done installing admin_files"
 
 	# install custom_content framework into /etc/${PN}/
-	for x in $(find ${S}/custom_content/ -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/${DN}
+	for x in $(find "${S}/custom_content/" -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/${DN}"
 	done
 	elog "Done installing custom_content framework"
 
 	# install cb-layout-device config files into /etc/${PN}/
-	for x in $(find ${S}/cb-layout-device-configs/ -maxdepth 1 -type f) ; do
-		z=$(echo ${x} | sed "s|${S}/||")
-		DN=$(dirname $z)
-		[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-		cp -p ${x} ${D}/etc/${PN}/cb-layout-device-configs/
+	for x in $(find "${S}/cb-layout-device-configs/" -maxdepth 1 -type f) ; do
+		z=$(echo "${x}" | sed "s|${S}/||")
+		DN=$(dirname "$z")
+		[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+		cp -p "${x}" "${D}/etc/${PN}/cb-layout-device-configs/"
 	done
 	elog "Done installing cb-layout-device config files"
 
 	# install cb-layout-device templates into /etc/${PN}/
-	for template_dir in cb-layout-device-sfdisk-templates cb-layout-device-blkid-templates cb-layout-device-lsblk-templates ; do
-		for x in $(find ${S}/${template_dir}/ -type f) ; do
-			z=$(echo ${x} | sed "s|${S}/||")
-			DN=$(dirname $z)
-			[ ! -d ${D}/etc/${PN}/${DN} ] && mkdir -p ${D}/etc/${PN}/${DN}
-			cp -p ${x} ${D}/etc/${PN}/${DN}
+	for template_dir in cb-layout-device-sfdisk-templates \
+		cb-layout-device-blkid-templates cb-layout-device-lsblk-templates ; do
+		for x in $(find "${S}/${template_dir}/" -type f) ; do
+			z=$(echo "${x}" | sed "s|${S}/||")
+			DN=$(dirname "$z")
+			[ ! -d "${D}/etc/${PN}/${DN}" ] && mkdir -p "${D}/etc/${PN}/${DN}"
+			cp -p "${x}" "${D}/etc/${PN}/${DN}"
 		done
 		elog "Done installing mkimg-files config files and scripts"
 	done
 
 	# install RUST_CROSS_TARGETS configuration
 	insinto "/etc/portage/env/dev-lang/"
-        newins "${S}/etc_portage_dev-lang_rust" "rust" || die "Install failed!"
-        elog "Done installing RUST_CROSS_TARGETS configuration"
+	newins "${S}/etc_portage_dev-lang_rust" "rust" || die "Install failed!"
+	elog "Done installing RUST_CROSS_TARGETS configuration"
 
 	# install README.md, BUILD, BPN files into /etc/${PN}/
 	elog "Installing (ins) into /etc/${PN}/"
@@ -143,36 +142,42 @@ src_install() {
 	insinto "${target}"
 	newins "${S}/README.md" "README.md"  || die "Install failed!"
 	elog "Done installing README.md"
-	echo "BUILD=${PVR}" > ${T}/BUILD
+	echo "BUILD=${PVR}" > "${T}/BUILD"
 	newins "${T}/BUILD" "BUILD" || die "Install failed!"
 	elog "Done installing BUILD"
-	echo "BPN=${PN}" > ${T}/BPN
+	echo "BPN=${PN}" > "${T}/BPN"
 	newins "${T}/BPN" "BPN" || die "Install failed!"
 	elog "Done installing BPN"
-        # also install local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
-	newins "${S}/local.cmdline_arguments" "local.cmdline_arguments"  || die "Install failed!"
+	# also install local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
+	newins "${S}/local.cmdline_arguments" "local.cmdline_arguments"  ||
+		die "Install failed!"
 	elog "Done installing local.cmdline_arguments"
-	newins "${S}/local.cmdline_compound_arguments" "local.cmdline_compound_arguments"  || die "Install failed!"
+	newins "${S}/local.cmdline_compound_arguments" "local.cmdline_compound_arguments"  ||
+		die "Install failed!"
 	elog "Done installing local.cmdline_compound_arguments"
 	newins "${S}/local.usage" "local.usage"  || die "Install failed!"
 	elog "Done installing local.usage"
 
-        # also install cb-layout-device.local and its local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
+	# also install cb-layout-device.local and its local.cmdline_arguments,
+	# local.cmdline_compound_arguments, local.usage
 	target="/etc/${PN}/cb-layout-device.local/"
 	insinto "${target}"
-	newins "${S}/cb-layout-device.local/local.cmdline_arguments" "local.cmdline_arguments"  || die "Install failed!"
+	newins "${S}/cb-layout-device.local/local.cmdline_arguments" "local.cmdline_arguments"  ||
+		die "Install failed!"
 	elog "Done installing local.cmdline_arguments for cb-layout-device.local"
-	newins "${S}/cb-layout-device.local/local.cmdline_compound_arguments" "local.cmdline_compound_arguments"  || die "Install failed!"
+	newins "${S}/cb-layout-device.local/local.cmdline_compound_arguments" "local.cmdline_compound_arguments" ||
+		die "Install failed!"
 	elog "Done installing local.cmdline_compound_arguments for cb-layout-device.local"
 	newins "${S}/cb-layout-device.local/local.usage" "local.usage"  || die "Install failed!"
 	elog "Done installing local.usage for cb-layout-device.local"
 
-        # also install cb-mkupd.local and its local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
+	# also install cb-mkupd.local and its local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
 	target="/etc/${PN}/cb-mkupd.local/"
 	insinto "${target}"
 	newins "${S}/cb-mkupd.local/local.cmdline_arguments" "local.cmdline_arguments"  || die "Install failed!"
 	elog "Done installing local.cmdline_arguments for cb-mkupd.local"
-	newins "${S}/cb-mkupd.local/local.cmdline_compound_arguments" "local.cmdline_compound_arguments"  || die "Install failed!"
+	newins "${S}/cb-mkupd.local/local.cmdline_compound_arguments" "local.cmdline_compound_arguments" ||
+		die "Install failed!"
 	elog "Done installing local.cmdline_compound_arguments for cb-mkupd.local"
 	newins "${S}/cb-mkupd.local/local.usage" "local.usage"  || die "Install failed!"
 	elog "Done installing local.usage for cb-mkupd.local"
@@ -180,8 +185,8 @@ src_install() {
 	# Install cb- scripts into /usr/sbin/
 	elog "Installing (exe) into /usr/sbin/"
 	exeinto "/usr/sbin/"
-	for x in $(find ${S}/ -type f -iname 'cb-*'  -executable); do
-		z=$(basename $x)
+	for x in $(find "${S}/" -type f -iname 'cb-*'  -executable); do
+		z=$(basename "$x")
 		newexe "${x}" "${z}" || die "Install ${z} failed!"
 	done
 	elog "Done installing scripts"
@@ -222,14 +227,6 @@ src_install() {
 }
 
 pkg_postinst() {
-	einfo "S=${S}"
-	einfo "D=${D}"
-	einfo "CATEGORY=${CATEGORY}"
-	einfo "P=${P}"
-	einfo "PN=${PN}"
-	einfo "PV=${PV}"
-	einfo "PVR=${PVR}"
-	elog ""
 	elog "${P} installed"
 	elog ""
 	elog "ver 0.0.1 is the initial build"
