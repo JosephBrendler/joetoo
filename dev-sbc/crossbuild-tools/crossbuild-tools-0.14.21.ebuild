@@ -1,20 +1,24 @@
-# Copyright (c) joe brendler  2025-4976
-# joseph.brendler@gmail.com
-# License: GPL v3+
+# Copyright 2024-2026 Joseph Brendler
+# Distributed under the terms of the GNU General Public License v2
 # NO WARRANTY
 
 EAPI=8
+inherit joetoo_license
 
-DESCRIPTION="joetoo program to run and configure sbc emulation instances with qemu"
+DESCRIPTION="joetoo program to create, install, run and configure images for sbc systems"
 HOMEPAGE="https://github.com/joetoo"
-SRC_URI="https://raw.githubusercontent.com/JosephBrendler/myUtilities/master/${CATEGORY}/${PN}-${PV}.tbz2"
+SRC_URI="https://raw.githubusercontent.com/JosephBrendler/joetoo-upstream/master/${CATEGORY}/${PN}-${PV}.tbz2"
 
-S="${WORKDIR}/${PN}"
+S="${WORKDIR%/}/${PN}"
 
-LICENSE="MIT"
+LICENSE="GPL-3+"
+
 SLOT="0"
+
 KEYWORDS="~amd64"
+
 #IUSE=""
+#REQUIRED_USE=""
 
 RESTRICT="mirror"
 
@@ -26,7 +30,7 @@ RDEPEND="
 	dev-libs/openssl
 	dev-python/pkgconfig
 	dev-util/joetoolkit
-	dev-util/script_header_joetoo
+	dev-util/script_header_joetoo[extended]
 	net-misc/curl
 	net-misc/wget
 	sys-apps/arch-chroot
@@ -44,16 +48,16 @@ RDEPEND="
 #BDEPEND=""
 
 src_install() {
-	einfo "S=${S}"
-	einfo "D=${D}"
-	einfo "A=${A}"
-	einfo "T=${T}"
-	einfo "CATEGORY=${CATEGORY}"
-	einfo "P=${P}"
-	einfo "PN=${PN}"
-	einfo "PV=${PV}"
-	einfo "PVR=${PVR}"
-	einfo "FILESDIR=${FILESDIR}"
+	elog "S=${S}"
+	elog "D=${D}"
+	elog "A=${A}"
+	elog "T=${T}"
+	elog "CATEGORY=${CATEGORY}"
+	elog "P=${P}"
+	elog "PN=${PN}"
+	elog "PV=${PV}"
+	elog "PVR=${PVR}"
+	elog "FILESDIR=${FILESDIR}"
 
 	elog "Installing (cp) into /etc/${PN}/"
 	# Install mkenv-files into /etc/${PN}/"
@@ -149,10 +153,9 @@ src_install() {
 	newins "${T}/BPN" "BPN" || die "Install failed!"
 	elog "Done installing BPN"
 	# also install local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
-	newins "${S}/local.cmdline_arguments" "local.cmdline_arguments"  ||
-		die "Install failed!"
+	newins "${S}/local.cmdline_arguments" "local.cmdline_arguments"  || die "Install failed!"
 	elog "Done installing local.cmdline_arguments"
-	newins "${S}/local.cmdline_compound_arguments" "local.cmdline_compound_arguments"  ||
+	newins "${S}/local.cmdline_compound_arguments" "local.cmdline_compound_arguments" ||
 		die "Install failed!"
 	elog "Done installing local.cmdline_compound_arguments"
 	newins "${S}/local.usage" "local.usage"  || die "Install failed!"
@@ -162,19 +165,21 @@ src_install() {
 	# local.cmdline_compound_arguments, local.usage
 	target="/etc/${PN}/cb-layout-device.local/"
 	insinto "${target}"
-	newins "${S}/cb-layout-device.local/local.cmdline_arguments" "local.cmdline_arguments"  ||
+	newins "${S}/cb-layout-device.local/local.cmdline_arguments" "local.cmdline_arguments" ||
 		die "Install failed!"
 	elog "Done installing local.cmdline_arguments for cb-layout-device.local"
 	newins "${S}/cb-layout-device.local/local.cmdline_compound_arguments" "local.cmdline_compound_arguments" ||
 		die "Install failed!"
 	elog "Done installing local.cmdline_compound_arguments for cb-layout-device.local"
-	newins "${S}/cb-layout-device.local/local.usage" "local.usage"  || die "Install failed!"
+	newins "${S}/cb-layout-device.local/local.usage" "local.usage" ||
+		die "Install failed!"
 	elog "Done installing local.usage for cb-layout-device.local"
 
 	# also install cb-mkupd.local and its local.cmdline_arguments, local.cmdline_compound_arguments, local.usage
 	target="/etc/${PN}/cb-mkupd.local/"
 	insinto "${target}"
-	newins "${S}/cb-mkupd.local/local.cmdline_arguments" "local.cmdline_arguments"  || die "Install failed!"
+	newins "${S}/cb-mkupd.local/local.cmdline_arguments" "local.cmdline_arguments" ||
+		die "Install failed!"
 	elog "Done installing local.cmdline_arguments for cb-mkupd.local"
 	newins "${S}/cb-mkupd.local/local.cmdline_compound_arguments" "local.cmdline_compound_arguments" ||
 		die "Install failed!"
@@ -224,9 +229,14 @@ src_install() {
 	newexe "${S}/${z}" "${z}"
 
 	elog "Installed cb-mount-binhosts_template.start in ${target}"
+
+	# run eclass joetoo_license code
+	joetoo_license_src_install
+
 }
 
 pkg_postinst() {
+	elog ""
 	elog "${P} installed"
 	elog ""
 	elog "ver 0.0.1 is the initial build"
@@ -236,6 +246,8 @@ pkg_postinst() {
 	elog " 0.14.6-8 provides bugfixes, rationalizations, and enhancements"
 	elog " 0.14.9 updates crossbuild-tools for new script_header_joetoo"
 	elog " 0.14.10-19 add/bugfix layout templates for rk3588-radxa-rock-5b+"
+	elog " 0.14.20 restores cb- workflows with cb-compat-functions; adds licensing"
+	elog " 0.14.21 provides bugfix"
 	elog ""
 	ewarn "Notes:"
 	ewarn "  (1) cb-mount-binhosts_template.start is installed in /etc/local.d/"
