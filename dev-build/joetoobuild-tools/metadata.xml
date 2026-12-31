@@ -3,18 +3,15 @@
 <pkgmetadata>
 	<longdescription>
 		joetoobuild-tools: collection of scripts and configuration files
-		(used for manually building new joetoo systems)
+		(to efficiently build new joetoo systems)
 		see README provided by the package
 	</longdescription>
 	<maintainer type="person">
 		<email>joseph.brendler@gmail.com</email>
 		<name>Joseph Brendler</name>
 	</maintainer>
-	<use>
-                <flag name="TBD">No USE flags implemented yet</flag>
-	</use>
 	<upstream>
-		<remote-id type="github">https://github.com/JosephBrendler/myUtilities</remote-id>
+		<remote-id type="github">JosephBrendler/joetoo-upstream</remote-id>
 	</upstream>
 </pkgmetadata>
 
