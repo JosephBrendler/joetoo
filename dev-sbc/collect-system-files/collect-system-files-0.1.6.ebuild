@@ -4,38 +4,37 @@
 
 EAPI=8
 
-DESCRIPTION="collects specified system files from client as custom content for use by crossbuild-tools cb-mkimg"
+DESCRIPTION="collects system files and send to server, preserving ownership and permissions"
 HOMEPAGE="https://github.com/joetoo"
 SRC_URI="https://raw.githubusercontent.com/JosephBrendler/myUtilities/master/${CATEGORY}/${PN}-${PVR}.tbz2"
 
+S="${WORKDIR}/${PN}"
+
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~arm64 ~amd64"
-IUSE=""
+KEYWORDS="~amd64 ~arm64"
+#IUSE=""
+#REQUIRED_USE=""
 
 RESTRICT="mirror"
 
-S="${WORKDIR}/${PN}"
-
-BDEPEND=""
+#BDEPEND=""
 
 RDEPEND="
-	${BDEPEND}
 	dev-util/script_header_joetoo
 "
 
-
 src_install() {
-	einfo "S=${S}"
-	einfo "D=${D}"
-	einfo "A=${A}"
-	einfo "T=${T}"
-	einfo "CATEGORY=${CATEGORY}"
-	einfo "P=${P}"
-	einfo "PN=${PN}"
-	einfo "PV=${PV}"
-	einfo "PVR=${PVR}"
-	einfo "FILESDIR=${FILESDIR}"
+	elog "S=${S}"
+	elog "D=${D}"
+	elog "A=${A}"
+	elog "T=${T}"
+	elog "CATEGORY=${CATEGORY}"
+	elog "P=${P}"
+	elog "PN=${PN}"
+	elog "PV=${PV}"
+	elog "PVR=${PVR}"
+	elog "FILESDIR=${FILESDIR}"
 
 	# install README.md, BUILD, BPN files into /etc/${PN}/
 	target="/etc/${PN}/"
@@ -43,10 +42,10 @@ src_install() {
 	insinto "${target}"
 	newins "${S}/README.md" "README.md"  || die "Install failed!"
 	elog "Installed README.md into ${target}"
-	echo "BUILD=${PVR}" > ${T}/BUILD
+	echo "BUILD=${PVR}" > "${T}/BUILD"
 	newins "${T}/BUILD" "BUILD" || die "Install failed!"
 	elog "Installed BUILD into ${target}"
-	echo "BPN=${PN}" > ${T}/BPN
+	echo "BPN=${PN}" > "${T}/BPN"
 	newins "${T}/BPN" "BPN" || die "Install failed!"
 	elog "Installed BPN into ${target}"
 
@@ -69,7 +68,7 @@ src_install() {
 	# ( so app_configure will only load the linked config )
 	target="/etc/${PN}/configs/"
 	insinto "${target}"
-	for x in $(find ${S} -type f -name "${PN}_*.conf") ; do
+	for x in $(find "${S}" -type f -name "${PN}_*.conf") ; do
 		z="${x##*/}"   # like =$(basename $x) but w/o subshell and function call
 		einfo "installing ${z} into ${target}"
 		newins "${x}" "${z}"  || die "failed to install ${z} into ${target}"
@@ -86,14 +85,6 @@ src_install() {
 }
 
 pkg_postinst() {
-	einfo "S=${S}"
-	einfo "D=${D}"
-	einfo "CATEGORY=${CATEGORY}"
-	einfo "P=${P}"
-	einfo "PN=${PN}"
-	einfo "PV=${PV}"
-	einfo "PVR=${PVR}"
-	elog ""
 	elog "${P} installed"
 	elog ""
 	elog "ver 0.0.1 is the initial build"
