@@ -227,6 +227,12 @@ src_install() {
 		einfo "editing 90platform_template for board: ${board} ..."
 		sed -i "s|<BOARD>|${board}|g" "${T}/package.use.joetoo.90platform_template" || \
 			die "failed to edit board"
+		# edit <CONSUMER> USE flag settings - most sbcs are consumers
+		consumer_text="consumer"
+		use consumer || consumer_text="-consumer"
+		einfo "editing 90platform_template for consumer: ${consumer_text} ..."
+		sed -i "s|<CONSUMER>|${consumer_text}|g" "${T}/package.use.joetoo.90platform_template" || \
+			die "failed to edit consumer"
 		# edit <MAKER> USE flag settings
 		einfo "editing 90platform_template for maker: ${maker} ..."
 		sed -i "s|<MAKER>|${maker}|g" "${T}/package.use.joetoo.90platform_template" || \
@@ -426,7 +432,7 @@ pkg_postinst() {
 	elog " 1.0.1 refactors to script-header- USE flag; restricted _ char"
 	elog " 1.0.2 adds --usepkg-exclude= in make.conf for kernel+ "
 	elog " 1.0.3 updates use flags for php, etc on 80joetoo_common"
-	elog " 1.0.5 adds USE=consumer and joetoo-policy.conf (builder/consumer emerge options)"
+	elog " 1.0.5-8 add USE=consumer and joetoo-policy.conf (builder/consumer emerge options)"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
