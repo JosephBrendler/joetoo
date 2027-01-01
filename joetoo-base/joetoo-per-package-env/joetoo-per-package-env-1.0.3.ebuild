@@ -15,7 +15,7 @@ SLOT="0"
 
 KEYWORDS="amd64 arm arm64"
 
-#IUSE=""
+IUSE="consumer"
 
 #REQUIRED_USE=""   # pkgcheck scan complains about empty global vars
 
@@ -48,7 +48,22 @@ src_install() {
 		newins "${S}/package.env" "package.env" || die "failed to install package.env"
 		newins "${S}/README" "README" || die "failed to install README"
 		elog "Installed ${target}/package.env"
+		if use consumer ; then
+			newins "${S}/joetoo-never-compile" "joetoo-never-compile" || \
+				die "failed to install joetoo-never-compile"
+			elog "Installed ${target}/joetoo-never-compile"
+		fi
 		elog "Done installing (ins) files into ${target} ..."
+	# hook that enforces joetoo-never-compile
+	if use consumer ; then
+		target="/etc/portage/"
+		einfo "Installing (ins) files into ${target} ..."
+		insinto "${target}"
+		newins "${S}/joetoo_bashrc" "bashrc" || die "failed to install bashrc"
+		elog "Installed ${target}/bashrc"
+		elog "Done installing (ins) files into ${target} ..."
+	fi
+
 	# run eclass joetoo_license code
 	joetoo_license_src_install
 
@@ -62,6 +77,8 @@ pkg_postinst() {
 	elog " 0.0.1 is the initial ebuild"
 	elog " 1.0.0 is the first licensed version, migrated to joetoo-upstream, and with tools"
 	elog " 1.0.1 fixes profile-adjusted category for lld"
+	elog " 1.0.2 adds USE=consumer (never-compile policy), raises toolchain job limits"
+	elog " 1.0.3 updates copyright"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
