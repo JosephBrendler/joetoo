@@ -1,23 +1,25 @@
-# Copyright (c) joe brendler  joseph.brendler@gmail.com
-# License: GPL v3+
-# NO WARRANTY
+# Copyright 2024-2027 Joseph Brendler
+# Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+inherit joetoo_license
 
 DESCRIPTION="collects system files and send to server, preserving ownership and permissions"
 HOMEPAGE="https://github.com/joetoo"
-SRC_URI="https://raw.githubusercontent.com/JosephBrendler/myUtilities/master/${CATEGORY}/${PN}-${PVR}.tbz2"
+SRC_URI="https://raw.githubusercontent.com/JosephBrendler/joetoo-upstream/master/${CATEGORY}/${PN}-${PVR}.tbz2"
 
-S="${WORKDIR}/${PN}"
+S="${WORKDIR%/}/${PN}"
 
-LICENSE="MIT"
+LICENSE="GPL-3+"
+
 SLOT="0"
+
 KEYWORDS="~amd64 ~arm64"
-#IUSE=""
-#REQUIRED_USE=""
 
 RESTRICT="mirror"
 
+#IUSE=""
+#REQUIRED_USE=""
 #BDEPEND=""
 
 RDEPEND="
@@ -82,6 +84,9 @@ src_install() {
 	z="${PN}.eselect"
 	newins "${S}/${z}" "${z}"
 	elog "Installed ${PN}.conf eselect module."
+
+	# run eclass joetoo_license code
+	joetoo_license_src_install
 }
 
 pkg_postinst() {
@@ -92,7 +97,7 @@ pkg_postinst() {
 	elog " 0.0.3 provides refinements and bugfixes"
 	elog " 0.0.4 updates sensitive source dirs and files"
 	elog " 0.1.0 adopts j_msg, new joetoo cli, and extracts ssh key mgmt to script_header_joetoo_ssh"
-	elog " 0.1.1-6 provide refinements and bugfixes"
+	elog " 0.1.1-8 provide refinements and bugfixes, licenses"
 	elog ""
 	ewarn "Note: ${PN} has installed files in /etc/${PN}. By default,"
 	ewarn "  these will be config-protect'd and you will need to use"
