@@ -247,7 +247,7 @@ pkg_postinst() {
 	elog " 0.14.9 updates crossbuild-tools for new script_header_joetoo"
 	elog " 0.14.10-19 add/bugfix layout templates for rk3588-radxa-rock-5b+"
 	elog " 0.14.20 restores cb- workflows with cb-compat-functions; adds licensing"
-	elog " 0.14.21-22 provide bugfixes"
+	elog " 0.14.21-24 provide bugfixes and enhancements"
 	elog ""
 	ewarn "Notes:"
 	ewarn "  (1) cb-mount-binhosts_template.start is installed in /etc/local.d/"
