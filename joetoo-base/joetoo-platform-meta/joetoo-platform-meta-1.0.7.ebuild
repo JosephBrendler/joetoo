@@ -229,12 +229,10 @@ src_install() {
 			die "failed to edit board"
 		# edit <CONSUMER> USE flag settings - most sbcs are consumers
 		consumer_text="consumer"
-		if ! use consumer; then
-			consumer_text="-consumer"
-			einfo "editing 90platform_template for consumer: ${consumer_text} ..."
-			sed -i "s|<CONSUMER>|${consumer_text}|g" "${T}/package.use.joetoo.90platform_template" || \
-				die "failed to edit consumer"
-		fi
+		use consumer || consumer_text="-consumer"
+		einfo "editing 90platform_template for consumer: ${consumer_text} ..."
+		sed -i "s|<CONSUMER>|${consumer_text}|g" "${T}/package.use.joetoo.90platform_template" || \
+			die "failed to edit consumer"
 		# edit <MAKER> USE flag settings
 		einfo "editing 90platform_template for maker: ${maker} ..."
 		sed -i "s|<MAKER>|${maker}|g" "${T}/package.use.joetoo.90platform_template" || \
