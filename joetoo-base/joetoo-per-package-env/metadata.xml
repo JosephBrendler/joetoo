@@ -10,7 +10,9 @@
 		<name>Joseph Brendler</name>
 	</maintainer>
 	<use>
-		<flag name="TBD">TBD (this flag currently has no functionality)</flag>
+		<flag name="consumer">
+			Install large packages only from binary packages on this machine; never compile them here
+		</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">JosephBrendler/joetoo-upstream</remote-id>

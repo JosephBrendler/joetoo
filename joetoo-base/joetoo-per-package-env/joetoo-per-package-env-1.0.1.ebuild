@@ -15,7 +15,7 @@ SLOT="0"
 
 KEYWORDS="amd64 arm arm64"
 
-IUSE=" TBD"
+#IUSE=""
 
 #REQUIRED_USE=""   # pkgcheck scan complains about empty global vars
 
