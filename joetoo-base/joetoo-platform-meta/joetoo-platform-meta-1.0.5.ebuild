@@ -20,6 +20,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="
 	+headless plasma gnome lxde lxqt
 	+grub
+	consumer
 	sbc
 	bcm2712-rpi-cm5-cm5io bcm2712-rpi-5-b bcm2711-rpi-cm4-io bcm2711-rpi-4-b bcm2710-rpi-3-b-plus
 	bcm2710-rpi-3-b bcm2709-rpi-2-b bcm2708-rpi-b
@@ -105,11 +106,12 @@ REQUIRED_USE="
 RESTRICT="mirror"
 
 RDEPEND="
-	>=joetoo-base/joetoo-per-package-env-0.1.0
+	>=joetoo-base/joetoo-per-package-env-1.0.2[consumer=]
 	sbc? ( >=dev-lang/rust-bin-1.66.1-r1 )
 "
 
-BDEPEND="${RDEPEND}"
+# no BDEPEND: this package only installs files. Listing RDEPEND here would require the
+# target's USE=consumer setting on the workstation when crossbuilding
 
 pkg_setup() {
 	# we need to know which board/platform we are using
@@ -192,6 +194,17 @@ src_install() {
 		elog "Installed make.conf for desktop sbc"
 	fi
 	elog "Done installing (ins) make.conf files into ${target} ..."
+	# make.conf reads joetoo-policy.conf, and portage stops if it is missing; install both here
+	local policy=builder conf=""
+	use consumer && policy=consumer
+	newins "${S}/policy/joetoo-policy.conf.${policy}" "joetoo-policy.conf" || \
+		die "failed to install joetoo-policy.conf for ${policy}"
+	elog "Installed joetoo-policy.conf for ${policy}"
+	# catch make_conf files that were not regenerated (see tools/README) after a change to the parts
+	for conf in make.conf make.conf.chroot make.conf.crossbuild ; do
+		grep -q '^source .*joetoo-policy\.conf' "${ED}/etc/portage/${conf}" || \
+			die "${conf} does not read joetoo-policy.conf; regenerate the make_conf files"
+	done
 
 	#-----[ package.use section ]--------------------------------------------------------------
 	target="/etc/portage/package.use/"
@@ -412,6 +425,8 @@ pkg_postinst() {
 	elog " 1.0.0 migrates this package to joetoo-upstream repo ${PN}"
 	elog " 1.0.1 refactors to script-header- USE flag; restricted _ char"
 	elog " 1.0.2 adds --usepkg-exclude= in make.conf for kernel+ "
+	elog " 1.0.3 updates use flags for php, etc on 80joetoo_common"
+	elog " 1.0.5 adds USE=consumer and joetoo-policy.conf (builder/consumer emerge options)"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
