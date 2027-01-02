@@ -432,7 +432,7 @@ pkg_postinst() {
 	elog " 1.0.1 refactors to script-header- USE flag; restricted _ char"
 	elog " 1.0.2 adds --usepkg-exclude= in make.conf for kernel+ "
 	elog " 1.0.3 updates use flags for php, etc on 80joetoo_common"
-	elog " 1.0.5 adds USE=consumer and joetoo-policy.conf (builder/consumer emerge options)"
+	elog " 1.0.5-9 add USE=consumer and joetoo-policy.conf (builder/consumer emerge options)"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
