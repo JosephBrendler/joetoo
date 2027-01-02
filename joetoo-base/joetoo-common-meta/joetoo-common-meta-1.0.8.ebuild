@@ -421,6 +421,8 @@ pkg_postinst() {
 	elog " 1.0.4 adds 01joetoo_inputrc, removes ssh configs joetoo 01_ overrides anyway"
 	elog " 1.0.5 updates locale check in .bashrc"
 	elog " 1.0.6 removes logrotate from crontab, favoring cron.daily/logroate from eponymous"
+	elog " 1.0.7 updates copyright for 2027"
+	elog " 1.0.8 fixes config protect"
 	elog ""
 	if use gnome; then
 		ewarn "USE = gnome was specified *** note:dependencies list is developmental ***"
