@@ -1,1 +1,23 @@
-nothing yet
+0.0.2/3 provide bugfixes for supported boards
+0.1.0 aligns boot-config, boot-firmware, and kernelimage for all boards
+0.1.1/2 adds support for original rpi model b (bcm2708-rpi-b)
+0.1.3 adds support for rpi 3 model b v1.2 (32 bit) (bcm2710-rpi-3-b)
+0.1.5 adopts rk3399-rock-pi-4c-plus vice rk3399-rock-4c-plus
+0.2.0 adopts the consolidated sys-kernel/linux-joetoo-kernelimage dependency
+0.2.1 add support for rock 5c (rk3588s-rock-5c)
+0.2.2 updates temp, freq monitor and package.use/mask
+0.3.0 adds rk3588-rock-5b
+0.3.1 adds bcm2711-rpi-cm4-io and bcm2712-rpi-cm5-cm5io (compute modules)
+0.3.2/-r1 provide a couple bugfixes
+0.3.3 move to script_header_joetoo
+0.3.4 adds meson-gxl-s905x-libretech-cc-v2 (sweet potato)
+0.3.5 adds fsl-imx8mq-phanbell and consolidates common files
+0.3.6 provides refinements and bugfixes, README_layout for joetoo sbcs
+0.4.0 adds meson-g12b-a311d-libretech-cc (alta)
+0.4.1 provides refinements and bugfixes
+0.4.2 adds meson-sm1-s905d3-libretech-cc (solitude)
+0.4.3 provides refinements and bugfixes
+0.4.4 depends on joetoo-platform-meta and pull in joetoo-common-meta
+0.4.4-r1 uefi board (solitude), drops sys-boot/sbc-boot-config dependency
+-r2 adds rk3588-radxa-rock-5b+ and rk3588s-orangepi-5b
+

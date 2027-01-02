@@ -1,15 +1,22 @@
-# Copyright (c) joe brendler joseph.brendler@gmail.com
-# License: GPL v3+
-# NO WARRANTY
+# Copyright 2024-2026 Joseph Brendler
+# Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
+inherit joetoo_license
 
 DESCRIPTION="Baseline packages for a headless single board computer (sbc)"
 HOMEPAGE="https://github.com/joetoo"
-SRC_URI="https://raw.githubusercontent.com/JosephBrendler/myUtilities/master/${CATEGORY}/${PN}-${PV}.tbz2"
+SRC_URI="https://raw.githubusercontent.com/JosephBrendler/joetoo-upstream/master/${CATEGORY}/${PN}-${PV}.tbz2"
+
+S="${WORKDIR}/${PN}"
 
 LICENSE="metapackage"
+
 SLOT="0"
+
+# non-solvalble RDEPENDs
+#KEYWORDS="~amd64 ~arm64"
+
 IUSE="
 	+innercore +gpio +joetoo +boot-fw kernelimage
 	bcm2712-rpi-cm5-cm5io bcm2712-rpi-5-b bcm2711-rpi-cm4-io bcm2711-rpi-4-b bcm2710-rpi-3-b-plus
@@ -39,12 +46,6 @@ REQUIRED_USE="
 "
 
 RESTRICT="mirror"
-
-# required by Portage, as we have no SRC_URI...
-S="${WORKDIR}/${PN}"
-
-# keyword for arm or arm64 according to board selection (amd/64 for crossbuilding)
-KEYWORDS="amd64 ~amd64 ~arm ~arm64"
 
 BDEPEND="
 	>=sys-apps/openrc-0.42.1
@@ -345,21 +346,22 @@ RDEPEND="
 		bcm2710-rpi-3-b?        ( sys-kernel/linux-bcm2710-rpi-3-b_joetoo_kernelimage )
 		bcm2709-rpi-2-b?        ( sys-kernel/linux-bcm2709-rpi-2-b_joetoo_kernelimage )
 		bcm2708-rpi-b?          ( sys-kernel/linux-bcm2708-rpi-b_joetoo_kernelimage )
-		rk3288-tinker-s?        ( sys-kernel/linux-rk3288-tinker-s_joetoo_kernelimage )
 		rk3399-rock-pi-4c-plus? ( sys-kernel/linux-rk3399-rock-pi-4c-plus_joetoo_kernelimage )
 		rk3399-rock-4se?        ( sys-kernel/linux-rk3399-rock-4se_joetoo_kernelimage )
-		rk3399-tinker-2?        ( sys-kernel/linux-rk3399-tinker-2_joetoo_kernelimage )
-		rk3588-rock-5b?         ( sys-kernel/linux-rk3588-rock-5b_joetoo_-kernelimage )
-		rk3588-radxa-rock-5b+?  ( sys-kernel/linux-rk3588-radxa-rock-5b+_joetoo_-kernelimage )
-		rk3588s-orangepi-5?     ( sys-kernel/linux-rk3588s-orangepi-5_joetoo_kernelimage )
-		rk3588s-orangepi-5b?    ( sys-kernel/linux-rk3588s-orangepi-5b_joetoo_kernelimage )
-		rk3588s-rock-5c?        ( sys-kernel/linux-rk3588s-rock-5c_joetoo_-kernelimage )
-		fsl-imx8mq-phanbell?    ( sys-kernel/linux-fsl-imx8mq-phanbell_joetoo_-kernelimage )
-		meson-gxl-s905x-libretech-cc-v2?  ( sys-kernel/linux-meson-gxl-s905x-libretech-cc-v2_joetoo_-kernelimage )
-		meson-sm1-s905d3-libretech-cc?    ( sys-kernel/linux-meson-sm1-s905d3-libretech-cc_joetoo_-kernelimage )
-		meson-g12b-a311d-libretech-cc?    ( sys-kernel/linux-meson-g12b-a311d-libretech-cc_joetoo_-kernelimage )
+		fsl-imx8mq-phanbell?    ( sys-kernel/linux-fsl-imx8mq-phanbell_joetoo_kernelimage )
 	)
 "
+# placeholders for when these might exist some day --
+#		meson-gxl-s905x-libretech-cc-v2?  ( sys-kernel/linux-meson-gxl-s905x-libretech-cc-v2_joetoo_kernelimage )
+#		meson-sm1-s905d3-libretech-cc?    ( sys-kernel/linux-meson-sm1-s905d3-libretech-cc_joetoo_kernelimage )
+#		meson-g12b-a311d-libretech-cc?    ( sys-kernel/linux-meson-g12b-a311d-libretech-cc_joetoo_kernelimage )
+#		rk3288-tinker-s?        ( sys-kernel/linux-rk3288-tinker-s_joetoo_kernelimage )
+#		rk3399-tinker-2?        ( sys-kernel/linux-rk3399-tinker-2_joetoo_kernelimage )
+#		rk3588-radxa-rock-5b+?  ( sys-kernel/linux-rk3588-radxa-rock-5b+_joetoo_kernelimage )
+#		rk3588-rock-5b?         ( sys-kernel/linux-rk3588-rock-5b_joetoo_kernelimage )
+#		rk3588s-orangepi-5?     ( sys-kernel/linux-rk3588s-orangepi-5_joetoo_kernelimage )
+#		rk3588s-orangepi-5b?    ( sys-kernel/linux-rk3588s-orangepi-5b_joetoo_kernelimage )
+#		rk3588s-rock-5c?        ( sys-kernel/linux-rk3588s-rock-5c_joetoo_kernelimage )
 
 pkg_setup() {
 	# for sbc systems we need to know which board we are using
@@ -395,6 +397,16 @@ pkg_setup() {
 }
 
 src_install() {
+	elog "S=${S}"
+	elog "D=${D}"
+	elog "CATEGORY=${CATEGORY}"
+	elog "P=${P}"
+	elog "PN=${PN}"
+	elog "PV=${PV}"
+	elog "PVR=${PVR}"
+	elog "board=${board}"
+	elog "arch=${arch}"
+	elog ""
 	# Note: USE joetoo is now required; so pakcage.use, accept_keywords, make.conf come from joetoo-platform-meta now
 
 	# install common package.unmask file
@@ -434,48 +446,22 @@ src_install() {
 	einfo "Installing (cp) ${readme_file} in ${target}"
 	cp -v "${S}/${readme_file}" "${D}/boot/${readme_file}"
 	elog "  Installed (cp) ${readme_file} into ${target}"
+
+	# run eclass joetoo_license code
+	joetoo_license_src_install
 }
 
 pkg_postinst() {
-	einfo "S=${S}"
-	einfo "D=${D}"
-	einfo "CATEGORY=${CATEGORY}"
-	einfo "P=${P}"
-	einfo "PN=${PN}"
-	einfo "PV=${PV}"
-	einfo "PVR=${PVR}"
-	einfo "board=${board}"
-	einfo "arch=${arch}"
-	elog ""
 	elog "${P} installed for ${board}"
 	elog "Depends on joetoo-meta by default (see joetoo USE flag) "
 	elog ""
 	elog "version 0.0.1 is the first consolidated ${PN} ebuild"
-	elog " 0.0.2/3 provide bugfixes for supported boards"
-	elog " 0.1.0 aligns boot-config, boot-firmware, and kernelimage for all boards"
-	elog " 0.1.1/2 adds support for original rpi model b (bcm2708-rpi-b)"
-	elog " 0.1.3 adds support for rpi 3 model b v1.2 (32 bit) (bcm2710-rpi-3-b)"
-	elog " 0.1.5 adopts rk3399-rock-pi-4c-plus vice rk3399-rock-4c-plus"
-	elog " 0.2.0 adopts the consolidated sys-kernel/linux-joetoo-kernelimage dependency"
-	elog " 0.2.1 add support for rock 5c (rk3588s-rock-5c)"
-	elog " 0.2.2 updates temp, freq monitor and package.use/mask"
-	elog " 0.3.0 adds rk3588-rock-5b"
-	elog " 0.3.1 adds bcm2711-rpi-cm4-io and bcm2712-rpi-cm5-cm5io (compute modules)"
-	elog " 0.3.2/-r1 provide a couple bugfixes"
-	elog " 0.3.3 move to script_header_joetoo"
-	elog " 0.3.4 adds meson-gxl-s905x-libretech-cc-v2 (sweet potato)"
-	elog " 0.3.5 adds fsl-imx8mq-phanbell and consolidates common files"
-	elog " 0.3.6 provides refinements and bugfixes, README_layout for joetoo sbcs"
-	elog " 0.4.0 adds meson-g12b-a311d-libretech-cc (alta)"
-	elog " 0.4.1 provides refinements and bugfixes"
-	elog " 0.4.2 adds meson-sm1-s905d3-libretech-cc (solitude)"
-	elog " 0.4.3 provides refinements and bugfixes"
-	elog " 0.4.4 depends on joetoo-platform-meta and pull in joetoo-common-meta"
 	elog " 0.4.4-r1 uefi board (solitude), drops sys-boot/sbc-boot-config dependency"
 	elog " -r2 adds rk3588-radxa-rock-5b+ and rk3588s-orangepi-5b"
 	elog " 0.4.5 is just a version bump to clarify latest"
 	elog " -r1 adds rk3399-rock-4se"
 	elog " -r2 removes reference to deprecated raspberrypi-userland"
+	elog " -r3 fixes joetoo_kernelimage package names; adds licences; moves to joetoo-upstream"
 	elog ""
 	elog "Thank you for using ${PN}"
 }
